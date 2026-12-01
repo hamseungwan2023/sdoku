@@ -1,18 +1,27 @@
 :root {
-    --b: #2f5bb7;
-    --ln: #c5cbd6;
-    --dk: #2b3a55;
-    --bg: #eaedf5;
+    --olive-300: rgb(153, 199, 145);
+    --olive-500: rgb(119, 166, 111);
+    --olive-600: rgb(104, 158, 95);
+    --olive-700: #4a7a42; /* 사용자 입력 숫자 */
+    --olive-900: #26391f; /* 고정 숫자, 굵은 경계선 */
+    --olive-line: #c4d9c0; /* 얇은 경계선 */
+    --olive-bg: #e8f1e5; /* 버튼 배경 */
+    --olive-peer: #eef5ec; /* 같은 행·열·박스 */
+    --olive-same: #cfe5cb; /* 같은 숫자 */
+    --danger: #c0392b;
 }
+
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
-    background: #fff;
-    color: var(--dk);
+    background: #fbfdfa;
+    color: var(--olive-900);
     font-family: system-ui, "Pretendard", sans-serif;
 }
+
 .app {
     max-width: 1000px;
     margin: 0 auto;
@@ -23,14 +32,17 @@ h1 {
     margin: 4px 0 10px;
 }
 h1 small {
-    color: #889;
+    color: var(--olive-500);
     font-weight: 400;
 }
+
 .layout {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 20px;
 }
+
+/* 보드 */
 .board-wrap {
     position: relative;
 }
@@ -38,11 +50,10 @@ h1 small {
     display: grid;
     grid-template-columns: repeat(9, minmax(0, 1fr));
     grid-template-rows: repeat(9, minmax(0, 1fr));
-    border: 2px solid var(--dk);
+    border: 2px solid var(--olive-900);
     aspect-ratio: 1;
     user-select: none;
 }
-
 .cell {
     display: flex;
     align-items: center;
@@ -51,56 +62,63 @@ h1 small {
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    border: 1px solid var(--ln);
+    border: 1px solid var(--olive-line);
     font-size: clamp(18px, 4.5vw, 34px);
     cursor: pointer;
 }
 .cell.br {
-    border-right: 2px solid var(--dk);
+    border-right: 2px solid var(--olive-900);
 }
 .cell.bb {
-    border-bottom: 2px solid var(--dk);
+    border-bottom: 2px solid var(--olive-900);
 }
+
 .fixed {
     font-weight: 600;
+    color: var(--olive-900);
 }
 .user {
-    color: var(--b);
+    color: var(--olive-700);
 }
 .peer {
-    background: #e4e9f3;
+    background: var(--olive-peer);
 }
 .same {
-    background: #c3d6ea;
+    background: var(--olive-same);
 }
 .sel {
-    background: #bbdefb;
+    background: var(--olive-300);
 }
 .wrong {
-    color: #d33;
-    background: #fde8e8;
+    color: var(--danger);
+    background: #fde8e6;
 }
+
 .notes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     width: 100%;
     height: 100%;
     font-size: clamp(8px, 1.6vw, 12px);
-    color: #667;
+    color: var(--olive-500);
     text-align: center;
     align-items: center;
 }
+
 .cover {
     position: absolute;
     inset: 0;
-    background: #f3f4f8;
+    background: var(--olive-bg);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    border: 2px solid var(--dk);
+    color: var(--olive-900);
+    border: 2px solid var(--olive-900);
 }
+
+/* 상태 표시 */
 .stats {
     display: flex;
     justify-content: space-between;
@@ -115,7 +133,7 @@ h1 small {
 }
 .stats small {
     font-size: 12px;
-    color: #778;
+    color: var(--olive-500);
 }
 .stats b {
     font-size: 16px;
@@ -125,10 +143,12 @@ h1 small {
     height: 30px;
     border-radius: 50%;
     border: 0;
-    background: var(--bg);
-    color: #778;
+    background: var(--olive-bg);
+    color: var(--olive-600);
     cursor: pointer;
 }
+
+/* 도구 버튼 */
 .tools {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -138,17 +158,20 @@ h1 small {
 .tools button {
     position: relative;
     aspect-ratio: 1;
+    width: 100%;
     max-width: 64px;
     justify-self: center;
-    width: 100%;
     border-radius: 50%;
     border: 0;
-    background: var(--bg);
-    color: var(--b);
+    background: var(--olive-bg);
+    color: var(--olive-600);
     cursor: pointer;
 }
+.tools button:active {
+    background: var(--olive-same);
+}
 .tools button.on {
-    background: var(--b);
+    background: var(--olive-600);
     color: #fff;
 }
 .badge {
@@ -157,21 +180,24 @@ h1 small {
     right: -6px;
     font-size: 10px;
     font-style: normal;
-    background: #9aa3b5;
+    background: var(--olive-500);
     color: #fff;
     border-radius: 8px;
     padding: 1px 5px;
 }
 .on .badge {
-    background: #1a3d8f;
+    background: var(--olive-900);
 }
+
 .msg {
     min-height: 20px;
     margin: 0 0 6px;
     font-size: 13px;
-    color: #c33;
+    color: var(--danger);
     text-align: center;
 }
+
+/* 숫자 패드 */
 .pad {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -182,32 +208,41 @@ h1 small {
     font-size: 30px;
     border: 0;
     border-radius: 6px;
-    background: var(--bg);
-    color: var(--b);
+    background: var(--olive-bg);
+    color: var(--olive-700);
     cursor: pointer;
 }
 .pad button:active {
-    background: #d5dbec;
+    background: var(--olive-300);
 }
+
+/* 새 게임 */
 .new {
     width: 100%;
     margin-top: 10px;
     height: 48px;
     border: 0;
     border-radius: 6px;
-    background: #5a7bc4;
+    background: var(--olive-600);
     color: #fff;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
 }
-button:focus-visible {
-    outline: 3px solid #7aa2ff;
+.new:hover {
+    background: var(--olive-500);
 }
+
+button:focus-visible {
+    outline: 3px solid var(--olive-300);
+    outline-offset: 2px;
+}
+
+/* 모달 */
 .modal {
     position: fixed;
     inset: 0;
-    background: #0006;
+    background: rgba(38, 57, 31, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -219,6 +254,7 @@ button:focus-visible {
     width: min(320px, 90vw);
     text-align: center;
 }
+
 @media (max-width: 760px) {
     .layout {
         grid-template-columns: 1fr;
